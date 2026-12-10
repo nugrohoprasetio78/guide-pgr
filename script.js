@@ -112,7 +112,7 @@ function renderConstructCard(c) {
     return `
         <div class="construct-card hud-card" onclick="openDetail('${c.id}')">
           <div class="construct-img-wrapper">
-            <img src="${c.portrait}" class="construct-img" alt="${c.name}">
+            <img src="${c.portrait}" class="construct-img" alt="${c.name}" loading="lazy">
             <div class="construct-overlay">
               <div class="construct-name">${c.name}</div>
               <div class="construct-model">${c.frame}</div>
@@ -172,7 +172,7 @@ function openDetail(constructId) {
     const detailContainer = document.getElementById('detail-content');
     detailContainer.innerHTML = `
         <div class="detail-sidebar">
-          <img src="${c.portrait}" class="detail-portrait" alt="${c.name}">
+          <img src="${c.portrait}" class="detail-portrait" alt="${c.name}" loading="lazy">
           <h3 style="font-family: var(--font-hud); color: #fff;">${c.name}</h3>
           <p style="color: var(--accent-red); margin-bottom: 1rem;">${c.frame}</p>
           
@@ -226,7 +226,7 @@ function renderTierList() {
 
     const renderTierItem = (c) => `
         <div class="tier-item" onclick="openDetail('${c.id}')">
-          <img src="${c.portrait}" class="tier-avatar" alt="${c.name}">
+          <img src="${c.portrait}" class="tier-avatar" alt="${c.name}" loading="lazy">
           <div>
             <div style="color:#fff; font-weight:700; font-size:0.9rem;">${c.name}</div>
             <div style="color:var(--text-muted); font-size:0.75rem;">${c.frame}</div>

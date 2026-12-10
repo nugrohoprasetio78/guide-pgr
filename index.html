@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeKo | Guide PGR</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <script src="script.js"></script>
+
+    <header class="hud-header">
+        <div class="nav-container">
+            <a href="#home" class="brand-logo" onclick="switchPage('home')">
+                <i class="fa-solid fa-crosshairs logo-icon"></i>
+                TeKo <span class="brand-tag">WIKI</span>
+            </a>
+            <ul class="nav-links">
+                <li><button class="nav-btn active" id="btn-home" onclick="switchPage('home')"><i
+                            class="fa-solid fa-house"></i> Beranda</button></li>
+                <li><button class="nav-btn" id="btn-constructs" onclick="switchPage('constructs')"><i
+                            class="fa-solid fa-users"></i> Konstruk</button></li>
+                <li><button class="nav-btn" id="btn-tierlist" onclick="switchPage('tierlist')"><i
+                            class="fa-solid fa-layer-group"></i> Daftar Tier</button></li>
+                <li><button class="nav-btn" id="btn-about" onclick="switchPage('about')"><i
+                            class="fa-solid fa-shield-halved"></i> Tentang</button></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="main-wrapper">
+
+        <section id="home" class="view-page active-page">
+            <div class="home-layout" id="home-layout">
+
+                <!-- SIDEBAR KIRI: PETA SITUS -->
+                <aside class="home-sidebar">
+                    <div class="hud-card sitemap-panel" id="sitemap-card">
+                        <h3 class="sitemap-title">
+                            <span class="sitemap-title-text">
+                                <i class="fa-solid fa-folder-tree"></i> SiteMap
+                            </span>
+                            <button type="button" class="sidebar-collapse-btn" onclick="toggleSitemapSidebar()" title="Tutup / Buka Peta Situs">
+                                <i class="fa-solid fa-angles-left"></i>
+                            </button>
+                        </h3>
+
+                        <div class="cms-tree-wrapper">
+                            <div class="tree-search-box">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" id="sitemap-search" placeholder="Cari halaman / Konstruk..." oninput="filterSitemap()">
+                            </div>
+
+                            <ul class="cms-tree" id="cms-sitemap-tree">
+                                <!-- Root: Beranda -->
+                                <li class="tree-node open" data-label="beranda halaman utama hero video update terkini konstruk populer">
+                                    <div class="tree-row">
+                                        <button type="button" class="tree-toggle" onclick="toggleTreeNode(this)" title="Buka/Tutup Folder">
+                                            <i class="fa-solid fa-caret-right"></i>
+                                        </button>
+                                        <i class="fa-solid fa-folder-open tree-icon folder"></i>
+                                        <span class="tree-label" onclick="switchPage('home')">Beranda</span>
+                                    </div>
+
+                                    <ul class="tree-children">
+                                        <!-- Folder: Direktori Konstruk -->
+                                        <li class="tree-node open" data-label="direktori konstruk pencarian filter elemen lightning physical nihil fire dark ice">
+                                            <div class="tree-row">
+                                                <button type="button" class="tree-toggle" onclick="toggleTreeNode(this)" title="Buka/Tutup Folder">
+                                                    <i class="fa-solid fa-caret-right"></i>
+                                                </button>
+                                                <i class="fa-solid fa-folder-open tree-icon folder"></i>
+                                                <span class="tree-label" onclick="switchPage('constructs')">Konstruk</span>
+                                            </div>
+
+                                            <ul class="tree-children">
+                                                <li class="tree-leaf" data-label="ishmael parhelion nihil observer alpha-omega">
+                                                    <div class="tree-row" onclick="openDetail('Ishmael: Parhelion')">
+                                                        <i class="fa-regular fa-file-code tree-icon file"></i>
+                                                        <span class="tree-label">Ishmael: Parhelion</span>
+                                                    </div>
+                                                </li>
+                                                <li class="tree-leaf" data-label="kamui aeternion fire breaker solar flare">
+                                                    <div class="tree-row" onclick="openDetail('Kamui-Aeternion')">
+                                                        <i class="fa-regular fa-file-code tree-icon file"></i>
+                                                        <span class="tree-label">Kamui: Aeternion</span>
+                                                    </div>
+                                                </li>
+                                                <li class="tree-leaf" data-label="adelyde anabasis dark overlinker">
+                                                    <div class="tree-row" onclick="openDetail('Adelyde: Anabasis')">
+                                                        <i class="fa-regular fa-file-code tree-icon file"></i>
+                                                        <span class="tree-label">Adelyde: Anabasis</span>
+                                                    </div>
+                                                </li>
+                                                <li class="tree-leaf" data-label="bianca crepuscule dark attacker aurora">
+                                                    <div class="tree-row" onclick="openDetail('Bianca: Crepuscule')">
+                                                        <i class="fa-regular fa-file-code tree-icon file"></i>
+                                                        <span class="tree-label">Bianca: Crepuscule</span>
+                                                    </div>
+                                                </li>
+                                                <li class="tree-leaf" data-label="vera geiravor fire amplifier deathless flame">
+                                                    <div class="tree-row" onclick="openDetail('Vera-Geiravor')">
+                                                        <i class="fa-regular fa-file-code tree-icon file"></i>
+                                                        <span class="tree-label">Vera: Geiravor</span>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </li>
+
+                                        <!-- Folder: Daftar Tier -->
+                                        <li class="tree-node" data-label="daftar tier meta warzone ppc sss ss s a">
+                                            <div class="tree-row">
+                                                <button type="button" class="tree-toggle" onclick="toggleTreeNode(this)" title="Buka/Tutup Folder">
+                                                    <i class="fa-solid fa-caret-right"></i>
+                                                </button>
+                                                <i class="fa-solid fa-folder tree-icon folder"></i>
+                                                <span class="tree-label" onclick="switchPage('tierlist')">Daftar Tier</span>
+                                            </div>
+
+                                            <ul class="tree-children">
+                                                <li class="tree-leaf" data-label="tier sss meta"><div class="tree-row" onclick="switchPage('tierlist')"><i class="fa-solid fa-ranking-star tree-icon file"></i><span class="tree-label">Tier SSS</span></div></li>
+                                                <li class="tree-leaf" data-label="tier ss meta"><div class="tree-row" onclick="switchPage('tierlist')"><i class="fa-solid fa-ranking-star tree-icon file"></i><span class="tree-label">Tier SS</span></div></li>
+                                                <li class="tree-leaf" data-label="tier s meta"><div class="tree-row" onclick="switchPage('tierlist')"><i class="fa-solid fa-ranking-star tree-icon file"></i><span class="tree-label">Tier S</span></div></li>
+                                                <li class="tree-leaf" data-label="tier a meta"><div class="tree-row" onclick="switchPage('tierlist')"><i class="fa-solid fa-ranking-star tree-icon file"></i><span class="tree-label">Tier A</span></div></li>
+                                            </ul>
+                                        </li>
+
+                                        <!-- Leaf: Tentang -->
+                                        <li class="tree-leaf" data-label="tentang informasi sistem kredit pengembang statistik database disclaimer">
+                                            <div class="tree-row" onclick="switchPage('about')">
+                                                <i class="fa-solid fa-shield-halved tree-icon file"></i>
+                                                <span class="tree-label">Tentang</span>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- KONTEN KANAN: HERO VIDEO + KONSTRUK POPULER -->
+                <div class="home-main">
+                    <div class="hero-banner">
+                        <video id="hero-video" class="hero-video" autoplay muted loop playsinline poster="Utama.png">
+                            <source src="Different Routes _ Punishing_ Gray Raven.mp4" type="video/mp4">
+                        </video>
+                        <div class="hero-content">
+                            <h1 class="hero-title">Beginner's <span>Guide</span></h1>
+                            <p class="hero-desc">Panduan lengkap untuk Player pemula. Cek build Konstruk, kombinasi Memory, dan
+                                strategi meta saat ini.</p>
+                            <button class="cta-btn" onclick="switchPage('constructs')">
+                                <i class=""></i> DATABASE
+                            </button>
+                        </div>
+                        <button class="audio-toggle-btn" id="audio-toggle-btn" onclick="toggleBannerAudio()" title="Aktifkan / Matikan Audio">
+                            <i class="fa-solid fa-volume-xmark"></i>
+                        </button>
+                    </div>
+
+                    <div class="news-ticker">
+                        <span class="ticker-label">UPDATE TERKINI</span>
+                        <span class="ticker-text">Konstruk baru ditambahkan ke database: Adelyde: Anabasis | Rekomendasi memory
+                            diperbarui untuk patch terbaru.</span>
+                    </div>
+
+                    <h2 class="section-title"><i class="fa-solid fa-star"></i> Konstruk Populer</h2>
+                    <div class="grid-constructs" id="featured-grid">
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="constructs" class="view-page">
+            <h2 class="section-title"><i class="fa-solid fa-folder-open"></i> DIREKTORI KONSTRUK</h2>
+
+            <div class="filter-bar">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="search-input" class="search-input"
+                        placeholder="Cari nama Konstruk atau Frame..." oninput="filterConstructs()">
+                </div>
+                <div class="filter-group" id="element-filters">
+                    <button class="filter-btn active" onclick="setFilter('element', 'all', this)">Semua Elemen</button>
+                    <button class="filter-btn" onclick="setFilter('element', 'Lightning', this)">Lightning</button>
+                    <button class="filter-btn" onclick="setFilter('element', 'Physical', this)">Physical</button>
+                    <button class="filter-btn" onclick="setFilter('element', 'Nihil', this)">Nihil</button>
+                    <button class="filter-btn" onclick="setFilter('element', 'Fire', this)">Fire</button>
+                    <button class="filter-btn" onclick="setFilter('element', 'Dark', this)">Dark</button>
+                    <button class="filter-btn" onclick="setFilter('element', 'Ice', this)">Ice</button>
+                </div>
+            </div>
+
+            <div class="grid-constructs" id="directory-grid">
+                <!-- Dimasukkan melalui JavaScript -->
+            </div>
+        </section>
+
+        <section id="detail" class="view-page">
+            <button class="back-btn" onclick="switchPage('constructs')">
+                <i class="fa-solid fa-arrow-left"></i> KEMBALI KE DIREKTORI
+            </button>
+
+            <div class="detail-container" id="detail-content">
+                <!-- Dimasukkan melalui JavaScript -->
+            </div>
+        </section>
+
+        <section id="tierlist" class="view-page">
+            <h2 class="section-title"><i class="fa-solid fa-trophy"></i> DAFTAR TIER META WARZONE & PPC</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Peringkat meta dievaluasi berdasarkan performa
+                endgame pada clearance Rank SSS/SS.</p>
+
+            <div class="tier-row">
+                <div class="tier-header tier-sss">SSS</div>
+                <div class="tier-content" id="tier-sss-container"></div>
+            </div>
+
+            <div class="tier-row">
+                <div class="tier-header tier-ss">SS</div>
+                <div class="tier-content" id="tier-ss-container"></div>
+            </div>
+
+            <div class="tier-row">
+                <div class="tier-header tier-s">S</div>
+                <div class="tier-content" id="tier-s-container"></div>
+            </div>
+
+            <div class="tier-row">
+                <div class="tier-header tier-a">A</div>
+                <div class="tier-content" id="tier-a-container"></div>
+            </div>
+        </section>
+
+        <section id="about" class="view-page">
+            <h2 class="section-title"><i class="fa-solid fa-circle-info"></i> INFORMASI SISTEM</h2>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                <div class="hud-card">
+                    <h3 style="font-family: var(--font-hud); color: #fff; margin-bottom: 1rem;"><i
+                            class="fa-solid fa-user-gear"></i> KREDIT PENGEMBANG</h3>
+                    <div class="stat-row"><span class="stat-label">Proyek:</span><span class="stat-val">Guide
+                            PGR</span></div>
+                    <div class="stat-row"><span class="stat-label">Pengembang:</span><span class="stat-val">Nugroho Prasetyo</span></div>
+                    <div class="stat-row"><span class="stat-label">Tech Stack:</span><span class="stat-val">HTML, CSS,
+                            JS</span></div>
+                    <div class="stat-row"><span class="stat-label">Status:</span><span class="stat-val"
+                            style="color: var(--accent-cyan);">...</span></div>
+                </div>
+
+                <div class="hud-card">
+                    <h3 style="font-family: var(--font-hud); color: #fff; margin-bottom: 1rem;"><i
+                            class="fa-solid fa-database"></i> STATISTIK DATABASE</h3>
+                    <div class="stat-row"><span class="stat-label">Total Konstruk:</span><span class="stat-val">5
+                            Catatan</span></div>
+                    <div class="stat-row"><span class="stat-label">Elemen Terindeks:</span><span class="stat-val">5
+                            Elemen</span></div>
+                    <div class="stat-row"><span class="stat-label">Level Akses:</span><span class="stat-val">...</span></div>
+                    <div class="stat-row"><span class="stat-label">Patch Terakhir:</span><span class="stat-val">v2.1
+                            Crimson
+                            Weave</span></div>
+                </div>
+            </div>
+
+            <div class="hud-card" style="margin-top: 1.5rem;">
+                <h3 style="font-family: var(--font-hud); color: #fff; margin-bottom: 0.5rem;"><i
+                        class="fa-solid fa-triangle-exclamation"></i> DISCLAIMER LORE</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">
+                    Punishing: Gray Raven beserta seluruh aset, desain karakter, dan nama yang terkait adalah milik KURO
+                    GAMES. Proyek wiki ini dibuat murni untuk keperluan akademis dan demonstrasi sebagai proyek
+                    pengembangan aplikasi web.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="hud-footer">
+        <p>
+            PUSAT KOMANDO BABYLONIA &copy; 2026 | WIKI PENGGEMAR PUNISHING: GRAY RAVEN |
+            <button type="button" class="footer-sitemap-btn" onclick="goToSitemap()">
+                <i class="fa-solid fa-sitemap"></i> Peta Situs
+            </button>
+        </p>
+    </footer>
+
+</body>
+
+</html>

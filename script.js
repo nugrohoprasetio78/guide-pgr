@@ -125,7 +125,9 @@ function renderConstructCard(c) {
 function initGrids() {
     // Konstruk Unggulan di Beranda (5 data pertama)
     const featuredContainer = document.getElementById('featured-grid');
-    featuredContainer.innerHTML = constructsData.slice(0, 5).map(renderConstructCard).join('');
+    if (featuredContainer) {
+        featuredContainer.innerHTML = constructsData.slice(0, 5).map(renderConstructCard).join('');
+    }
 
     // Grid Direktori
     renderDirectoryGrid(constructsData);
@@ -155,6 +157,7 @@ function setFilter(type, value, btnElem) {
 
 function renderDirectoryGrid(list) {
     const dirContainer = document.getElementById('directory-grid');
+    if (!dirContainer) return;
     if (list.length === 0) {
         dirContainer.innerHTML = `<p style="color: var(--text-muted); grid-column: 1/-1;">Tidak ada data Konstruk yang cocok dengan kriteria Anda.</p>`;
     } else {
@@ -219,6 +222,7 @@ function renderTierList() {
     const ssContainer = document.getElementById('tier-ss-container');
     const sContainer = document.getElementById('tier-s-container');
     const aContainer = document.getElementById('tier-a-container');
+    if (!sssContainer || !ssContainer || !sContainer || !aContainer) return;
 
     const renderTierItem = (c) => `
         <div class="tier-item" onclick="openDetail('${c.id}')">
@@ -236,10 +240,84 @@ function renderTierList() {
     aContainer.innerHTML = constructsData.filter(c => c.tier === 'A').map(renderTierItem).join('') || `<span style="color:var(--text-muted); font-size:0.85rem;">Saat ini tidak ada konstruk di tier A.</span>`;
 }
 
-// Saat Dimuat
-window.onload = function () {
+// Form Request & Masukan (Kirim ke Email via Formspree AJAX tanpa pindah halaman)
+function initRequestForm() {
+    const form = document.getElementById("tekoRequestForm");
+    if (!form || form.dataset.bound === "true") return;
+    form.dataset.bound = "true";
+
+    const statusEl = document.getElementById("tekoFormStatus");
+    const submitBtn = document.getElementById("tekoSubmitBtn");
+
+    function setStatus(msg, isError = false) {
+        if (!statusEl) return;
+        statusEl.textContent = msg;
+        statusEl.style.color = isError ? "#ff2a4b" : "#00f0ff";
+    }
+
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const endpoint = (form.getAttribute("action") || "").trim();
+        if (!endpoint || endpoint.includes("GANTI_DENGAN_ID_LU")) {
+            setStatus("Endpoint Formspree belum dipasang di index.html bray!", true);
+            return;
+        }
+
+        const nicknameInput = document.getElementById("reqNickname");
+        const messageInput = document.getElementById("reqMessage");
+        const nickname = nicknameInput ? nicknameInput.value.trim() : "";
+        const message = messageInput ? messageInput.value.trim() : "";
+
+        if (!nickname || !message) {
+            setStatus("Isi dulu nickname sama detail pesannya ya bray.", true);
+            return;
+        }
+
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> MENGIRIM...';
+        }
+        setStatus("Mengirim pesan ke email pengembang...");
+
+        try {
+            const response = await fetch(endpoint, {
+                method: "POST",
+                body: new FormData(form),
+                headers: {
+                    Accept: "application/json"
+                }
+            });
+
+            if (response.ok) {
+                form.reset();
+                setStatus("Mantap! Pesan berhasil terkirim ke email.");
+            } else {
+                const data = await response.json().catch(() => ({}));
+                if (data.errors && Array.isArray(data.errors) && data.errors.length > 0) {
+                    setStatus(data.errors.map(err => err.message).join(", "), true);
+                } else {
+                    setStatus("Gagal mengirim pesan. Cek lagi endpoint Formspree lu.", true);
+                }
+            }
+        } catch {
+            setStatus("Koneksi bermasalah saat mengirim pesan.", true);
+        } finally {
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> KIRIM KE EMAIL';
+            }
+        }
+    });
+}
+
+function bootApp() {
     initGrids();
-};
+    initRequestForm();
+}
+
+document.addEventListener("DOMContentLoaded", bootApp);
+window.addEventListener("load", bootApp);
 
 function toggleBannerAudio() {
     const video = document.getElementById('hero-video');

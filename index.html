@@ -16,8 +16,6 @@
 
 <body>
 
-    <script src="script.js"></script>
-
     <header class="hud-header">
         <div class="nav-container">
             <a href="#home" class="brand-logo" onclick="switchPage('home')">
@@ -134,11 +132,11 @@
                                             </ul>
                                         </li>
 
-                                        <!-- Leaf: Tentang -->
-                                        <li class="tree-leaf" data-label="tentang informasi sistem kredit pengembang statistik database disclaimer">
+                                        <!-- Leaf: Tentang & Form -->
+                                        <li class="tree-leaf" data-label="tentang informasi sistem kredit pengembang statistik database disclaimer form request saran">
                                             <div class="tree-row" onclick="switchPage('about')">
                                                 <i class="fa-solid fa-shield-halved tree-icon file"></i>
-                                                <span class="tree-label">Tentang</span>
+                                                <span class="tree-label">Tentang & Form</span>
                                             </div>
                                         </li>
                                     </ul>
@@ -273,11 +271,58 @@
                 </div>
             </div>
 
+            <!-- FORM REQUEST KONSTRUK / MASUKAN (KIRIM KE EMAIL) -->
+            <div class="hud-card teko-form-card">
+                <h3 style="font-family: var(--font-hud); color: #fff; margin-bottom: 0.4rem;">
+                    <i class="fa-solid fa-envelope" style="color: var(--accent-cyan);"></i> FORM REQUEST KONSTRUK & MASUKAN
+                </h3>
+                <p class="teko-form-desc">
+                    Usulkan Konstruk baru, koreksi info tier, atau kirim catatan. Pesan akan langsung terkirim ke email pengembang TeKo WIKI.
+                </p>
+
+                <form id="tekoRequestForm" action="https://formspree.io/f/GANTI_DENGAN_ID_LU" method="POST">
+                    <div class="teko-form-grid">
+                        <div class="teko-form-group">
+                            <label for="reqNickname">Nama / Nickname</label>
+                            <input type="text" id="reqNickname" name="nickname" placeholder="Contoh: Commandant / Nugroho" required>
+                        </div>
+
+                        <div class="teko-form-group">
+                            <label for="reqCategory">Kategori</label>
+                            <select id="reqCategory" name="category">
+                                <option value="Request Konstruk">Request Konstruk Baru</option>
+                                <option value="Koreksi Tier">Koreksi Daftar Tier</option>
+                                <option value="Bug / UI">Laporan Tampilan / Bug</option>
+                                <option value="Saran Umum">Saran Umum</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="teko-form-group">
+                        <label for="reqConstruct">Nama Konstruk (Opsional)</label>
+                        <input type="text" id="reqConstruct" name="construct" placeholder="Contoh: Ishmael: Parhelion, Vera: Geiravor">
+                    </div>
+
+                    <div class="teko-form-group">
+                        <label for="reqMessage">Detail Pesan / Catatan</label>
+                        <textarea id="reqMessage" name="message" rows="3" placeholder="Tulis usulan atau catatan anda di sini..." required></textarea>
+                    </div>
+
+                    <div class="teko-form-actions">
+                        <button type="submit" id="tekoSubmitBtn" class="cta-btn">
+                            <i class="fa-solid fa-paper-plane"></i> KIRIM KE EMAIL
+                        </button>
+                    </div>
+
+                    <p id="tekoFormStatus" class="teko-form-status" aria-live="polite"></p>
+                </form>
+            </div>
+
             <div class="hud-card" style="margin-top: 1.5rem;">
                 <h3 style="font-family: var(--font-hud); color: #fff; margin-bottom: 0.5rem;"><i
                         class="fa-solid fa-triangle-exclamation"></i> DISCLAIMER LORE</h3>
                 <p style="color: var(--text-muted); font-size: 0.95rem;">
-                    Punishing: Gray Raven beserta seluruh aset, desain karakter, dan nama yang terkait adalah milik KURO
+                    Punishing Gray Raven beserta seluruh aset, desain karakter, dan nama yang terkait adalah milik KURO
                     GAMES. Proyek wiki ini dibuat murni untuk keperluan akademis dan demonstrasi sebagai proyek
                     pengembangan aplikasi web.
                 </p>
@@ -295,6 +340,7 @@
         </p>
     </footer>
 
+    <script src="script.js"></script>
 </body>
 
 </html>
